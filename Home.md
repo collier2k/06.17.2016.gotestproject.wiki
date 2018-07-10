@@ -26,7 +26,7 @@ When storing PD within a Blockchain-based solution that needs to be compliant wi
 
 For this discussion, an architect needs to understand the block structure of a Hyperledger Fabric block
 
-![Hyperledger Fabric v1.1 Block Structure](images/ad.004.hyperledger.fabric.v1.1.block.structure.png)
+![Hyperledger Fabric v1.1 Block Structure](https://github.com/collier2k/06.17.2016.gotestproject/blob/master/images/ad.004.hyperledger.fabric.v1.1.block.structure.png)
 
 In the Hyperleder Fabric block structure shown above, there are a number of fields that can contain PD, summarized in the following table.
 
