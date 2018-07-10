@@ -26,7 +26,7 @@ When storing PD within a Blockchain-based solution that needs to be compliant wi
 
 For this discussion, an architect needs to understand the block structure of a Hyperledger Fabric block
 
-![Hyperledger Fabric v1.1 Block Structure](https://github.com/collier2k/06.17.2016.gotestproject/blob/master/images/ad.004.hyperledger.fabric.v1.1.block.structure.png)
+![Hyperledger Fabric v1.1 Block Structure](ad.004.hyperledger.fabric.v1.1.block.structure.png)
 
 In the Hyperleder Fabric block structure shown above, there are a number of fields that can contain PD, summarized in the following table.
 
@@ -57,7 +57,7 @@ In the Hyperleder Fabric block structure shown above, there are a number of fiel
 #### 1. Store Personally Identifiable Data off-chain  
    The only approach is to store PD in full compliance with GDPR regulations is an off-chain mutable data storage. In this approach, the on-chain stores only proofs of the PD on the blockchain with hashes linking to PD (all hashes must be salted to avoid dictionary attacks or rainbow-style attacks). This is shown in the Figure below.
 
-![Off-chain data storage](images/ad.004.off-chain.data.storage.png)
+![Off-chain data storage](images/ad.004.off.chain.data.storage.png)
 
    * Advantages: The PD can be deleted at any point from the data store(s). This provides compliance with GDPR.
 
@@ -66,7 +66,7 @@ In the Hyperleder Fabric block structure shown above, there are a number of fiel
 #### 2. Store Personal Data in Private State (SideDB)  
 This alternative requires Fabric v1.1 or above.  Another possible solution has been proposed/used in the past:  To send PD in the transient part of a blockchain transaction save PD in private state and hashes on the blockchain.  PD is sent in the transient data field to the Smart Contract ([FAB 2450](https://jira.hyperledger.org/browse/FAB-2450)), data stored in private state, hashes are stored on the channel and writeset is stored in the private writeset storage ([FAB 1151](https://jira.hyperledger.org/browse/FAB-1151)).  This is shown in the Figure below.
 
-![Store PD in Private State (SideDB) - Not GDPR Compliant](../images/ad.004.fab.1151.illustration.png)
+![Store PD in Private State (SideDB) - Not GDPR Compliant](images/ad.004.fab.1151.illustration.png)
 
  **This solution alternative is however not GDPR compliant**.  This is because FAB 1151 stores the private data writeset in storage similar to a blockchain. This private writeset storage cannot be deleted (other than a blockToLive policy on the collection) and therefore a request to erase PD cannot be processed.
     
@@ -74,10 +74,9 @@ This alternative requires Fabric v1.1 or above.  Another possible solution has b
 #### 3. Encrypt PD stored on the blockchain  
 With this alternative, the choice is to encrypt PD before being stored on blockchain.  Encryption is done using Public/Private Key pairs that must be secured in a mutable data store.  This alternative is shown in Figure below.
 
-![Store PD in Private State (SideDB) - Not GDPR Compliant](../images/ad.004.pd.encryption.alternative.png)
+![Store PD in Private State (SideDB) - Not GDPR Compliant](images/ad.004.pd.encryption.alternative.png)
 
-!!! info
-    this alternative too is not GDPR compliant, as it is unproven for compliance with GDPR.**
+  **This alternative too is not GDPR compliant, as it is unproven for compliance with GDPR.**
 
 
 ***
