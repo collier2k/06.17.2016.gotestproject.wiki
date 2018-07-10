@@ -24,11 +24,9 @@ PD means “any information relating to an identified or identifiable natural pe
 
 When storing PD within a Blockchain-based solution that needs to be compliant with GDPR, an architect must  guarantee data security and privacy in accordance with GDPR regulations. 
 
+For this discussion, an architect needs to understand the block structure of a Hyperledger Fabric block
 
-!!! info
-    For this discussion, an architect needs to understand the block structure of a Hyperledger Fabric block
-
-![Hyperledger Fabric v1.1 Block Structure](../images/ad.004.hyperledger.fabric.v1.1.block.structure.png)
+![Hyperledger Fabric v1.1 Block Structure](images/ad.004.hyperledger.fabric.v1.1.block.structure.png)
 
 In the Hyperleder Fabric block structure shown above, there are a number of fields that can contain PD, summarized in the following table.
 
