@@ -22,7 +22,18 @@
 * First, an architect needs to understand the block structure of a Hyperledger Fabric block
 
 ![Hyperledger Fabric v1.1 Block Structure](https://github.com/collier2k/06.17.2016.gotestproject/blob/master/hyperledger.fabric.v1.1.block.structure.png)
-In the above figure, all fields highlighted in <span style="color:red"> *red* </span> could potentially contain Personal Data recorded on the blockchain.
+
+In the Hyperleder Fabric block structure shown above, there are a number of fields that can contain personal data, summarized in the following table.
+
+| Field | Description |
+| --- | --- |
+| Proposal payload | These are the transaction input arguments. |
+| Client certificate | If the client certificate is individual to a Data Subject then it could be considered PD. |
+| Key | The key written to or read from the world state. If PD is used in the key name then it will be included here.|
+| Value | The value of any keys written to the world state. If PD is used in the key value then it will be included here. |
+| Events | Events emitted from chaincode could include PD. |
+| Chaincode response | Any response from invoking the chaincode could include PD. |
+
 
 
 ### Assumptions
