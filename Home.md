@@ -33,26 +33,18 @@ For this discussion, an architect needs to understand the data privacy mechanism
   
 #### 1. Design blockchain solution using channels to achieve data residency compliance through channel based segregation  
 
-Channels offer a segregation mechanism that are configured with access policies that govern access to the channel’s resources (chaincodes, transactions, and ledger state), thus preserving the privacy and confidentiality of information exclusively within the nodes that are in the channel.  From a data residency perspective, channels are useful in cases where a subgroup of the blockchain network’s participants are resident within the same data residency jurisdiction.  
+Channels offer a segregation mechanism that are configured with access policies that govern access to the channel’s resources (chaincodes, transactions, and ledger state), thus preserving the privacy and confidentiality of information exclusively within the nodes that are in the channel.  From a data residency perspective, channels are useful in cases where a subgroup of the blockchain network’s participants are resident within the same data residency jurisdiction.  While channel based solution meets data residency by having all peers within a channel reside in the same jurisdiction, its important to understand the role of the orderer in this kind of a design. Orderers provide the ordering of transactions across channels and can provide services to more than one channel. All transaction ordering is done via the orderers. Therefore, this solution only works if the orderer can be designed to reside in the same jurisdiction as the peers.   
 
-   * Advantages: The PD can be deleted at any point from the data store(s). This provides compliance with GDPR.
+   * Advantages: Simpler to implement and provides an elegant solution to data residency requirements.
 
-   * Trade offs: This is really the only solution that provides full GDPR compliance. 
+   * Trade offs: Only works as long as the orderer can be designed to co-locate in the same jurisdiction as the peers. 
 
-#### 2. Store Personal Data in Private State (SideDB)  
-This alternative requires Fabric v1.1 or above.  Another possible solution has been proposed/used in the past:  To send PD in the transient part of a blockchain transaction save PD in private state and hashes on the blockchain.  PD is sent in the transient data field to the Smart Contract ([FAB 2450](https://jira.hyperledger.org/browse/FAB-2450)), data stored in private state, hashes are stored on the channel and writeset is stored in the private writeset storage ([FAB 1151](https://jira.hyperledger.org/browse/FAB-1151)).  This is shown in the Figure below.
+#### 2. Utilize private data collections to enforce data residency  
+A private data collection defines a subset of organizations, on a channel, that can keep transaction data private from other organizations in that same channel.  Only peers within organizations that are members of the private data collection will hold the data associated with that collection.  The private transaction data is kept separate from the ledger and world state. Therefore, private data is not stored in the ledger or world state; instead it is stored on a separate database for that specific collection.  From a data residency perspective, its key to note that private data is not disseminated through the ordering service but through point to point gossip protocol between peers.  When designing a blockchain solution subject to data residency, it is therefore important to ask if there are data residency restrictions on data that will flow through the orderer, compared to the location of the orderer.  Any data subject to such regulations must be implemented using private data collections, so that exchange takes place via Gossip.  
 
-![Store PD in Private State (SideDB) - Not GDPR Compliant](images/ad.004.fab.1151.illustration.png)
+   * Advantages: Provides the only compliant solution when there are data residency constraints that prevent flow of data through an orderer based on its location. 
 
- **This solution alternative is however not GDPR compliant**.  This is because FAB 1151 stores the private data writeset in storage similar to a blockchain. This private writeset storage cannot be deleted (other than a blockToLive policy on the collection) and therefore a request to erase PD cannot be processed.
-    
-
-#### 3. Encrypt PD stored on the blockchain  
-With this alternative, the choice is to encrypt PD before being stored on blockchain.  Encryption is done using Public/Private Key pairs that must be secured in a mutable data store.  This alternative is shown in Figure below.
-
-![Store PD in Private State (SideDB) - Not GDPR Compliant](images/ad.004.pd.encryption.alternative.png)
-
-  **This alternative too is not GDPR compliant, as it is unproven for compliance with GDPR.**
+   * Trade offs: More complicated to implement and requires more effort on part of the solution developer to implement. 
 
 
 ***
