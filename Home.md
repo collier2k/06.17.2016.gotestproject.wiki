@@ -16,20 +16,7 @@ For example, the EU GDPR’s Data Residency requirements stipulate that organiza
 
 When designing a blockchain-based solution that needs to be compliant with data residency requirements, an architect must guarantee data residency in accordance with prevailing regulations. 
 
-For this discussion, an architect needs to understand the block structure of a Hyperledger Fabric block
-
-![Hyperledger Fabric v1.1 Block Structure](ad.004.hyperledger.fabric.v1.1.block.structure.png)
-
-In the Hyperleder Fabric block structure shown above, there are a number of fields that can contain PD, summarized in the following table.
-
-| Field | Description |
-| --- | --- |
-| Proposal payload | These are the transaction input arguments. |
-| Client certificate | If the client certificate is individual to a Data Subject then it could be considered PD. |
-| Key | The key written to or read from the world state. If PD is used in the key name then it will be included here.|
-| Value | The value of any keys written to the world state. If PD is used in the key value then it will be included here. |
-| Events | Events emitted from chaincode could include PD. |
-| Chaincode response | Any response from invoking the chaincode could include PD. |
+For this discussion, an architect needs to understand the data privacy mechanisms offered by Hyperledger Fabric 1.1.+ outlined by ([Weed et al](https://www.ibm.com/developerworks/cloud/library/cl-blockchain-private-confidential-transactions-hyperledger-fabric-zero-knowledge-proof/index.html). The primary mechanisms relevant to this discussion include channels and private data collections. 
 
 ***
 ### Assumptions
@@ -46,8 +33,8 @@ In the Hyperleder Fabric block structure shown above, there are a number of fiel
 
 ### Alternatives
   
-#### 1. Store Personally Identifiable Data off-chain  
-   The only approach is to store PD in full compliance with GDPR regulations is an off-chain mutable data storage. In this approach, the on-chain stores only proofs of the PD on the blockchain with hashes linking to PD (all hashes must be salted to avoid dictionary attacks or rainbow-style attacks). This is shown in the Figure below.
+#### 1. Design blockchain solution using channels to achieve data residency compliance through channel based segregation  
+   In this approach, all data that is subject to residency requirements is transacted upon by peers and orderer within one channel.  This is shown in the Figure below.
 
 ![Off-chain data storage](images/ad.004.off.chain.data.storage.png)
 
