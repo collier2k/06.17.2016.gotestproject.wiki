@@ -16,27 +16,24 @@ For example, the EU GDPR’s Data Residency requirements stipulate that organiza
 
 When designing a blockchain-based solution that needs to be compliant with data residency requirements, an architect must guarantee data residency in accordance with prevailing regulations. 
 
-For this discussion, an architect needs to understand the data privacy mechanisms offered by Hyperledger Fabric 1.1.+ outlined by ([Weed et al](https://www.ibm.com/developerworks/cloud/library/cl-blockchain-private-confidential-transactions-hyperledger-fabric-zero-knowledge-proof/index.html). The primary mechanisms relevant to this discussion include channels and private data collections. 
+For this discussion, an architect needs to understand the data privacy mechanisms offered by Hyperledger Fabric 1.1.+ outlined by [_Weed et al_](https://www.ibm.com/developerworks/cloud/library/cl-blockchain-private-confidential-transactions-hyperledger-fabric-zero-knowledge-proof/index.html). The primary mechanisms relevant to this discussion include Channels and Private data collections. 
 
 ***
 ### Assumptions
-* The business network includes companies that does business in the EU in some way, shape or form.  Considering that data security and privacy are going to be more relevant worldwide, this architectural decision should be evaluated anyway.
+* The business network includes companies that do business in countries that have data residency regulations.  
 
-* Participats in a permissioned blockchain receive certificates. It is assumed that endorser and orderer certificates are issued to an organization and do not include PD.
 
 ***
 ### Motivation
-* GDPR regulations went live on May 25, 2018. Organizations that fail to comply can suffer global impact and large financial penalties. For each significant breach or failure to comply, the fines can be up to 20 million euros or 4% of global annual turnover. 
-* GDPR can be viewed as applying to any PD that can identify data subjects, regardless of where that data is stored or processed in the world. Data subjects can be viewed as any residents in Europe, wherever their data is in the world.
+* Data residency regulations such as GDPR data protection regulations that can have a material impact on blockchain solution design
     
 ***
 
 ### Alternatives
   
 #### 1. Design blockchain solution using channels to achieve data residency compliance through channel based segregation  
-   In this approach, all data that is subject to residency requirements is transacted upon by peers and orderer within one channel.  This is shown in the Figure below.
 
-![Off-chain data storage](images/ad.004.off.chain.data.storage.png)
+Channels offer a segregation mechanism that are configured with access policies that govern access to the channel’s resources (chaincodes, transactions, and ledger state), thus preserving the privacy and confidentiality of information exclusively within the nodes that are in the channel.  From a data residency perspective, channels are useful in cases where a subgroup of the blockchain network’s participants are resident within the same data residency jurisdiction.  
 
    * Advantages: The PD can be deleted at any point from the data store(s). This provides compliance with GDPR.
 
