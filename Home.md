@@ -1,4 +1,4 @@
-# Personally Identifiable Information (PII) and GDPR - Patterns and Guidelines
+# Design for Data Residency
 
 ***
 |  **Subject Area:**      |
@@ -8,21 +8,13 @@
 ***
 ### Issue or Problem Statement 
 
-This architectural decision captures the issues and alternatives that must be considered to be compliant with the European Union's General Data Protection Regulation (GDPR)law when a blockchain solution built using Hyperledger Fabric v1.1 as the blockchain platform manipulates and stores personal data (PD).   
+This architectural decision captures the issues and alternatives that must be considered to be compliant with data residency regulations as they may apply, when a blockchain solution built using Hyperledger Fabric v1.1+ as the blockchain platform.   
 
-General Data Protection Regulation (GDPR) became European Union (EU) law on 25th May 2018. It applies to organizations operating within the EU, and also applies to organizations outside the EU who offer goods/services to EU individuals. Violations can result in fines of €20m or 4% of global revenues (whichever is greater)
+Data residency regulations vary by country and can affect the design of a blockchain solution.  In blockchain solutions where peers operate in more than one country, certain data protection regulations might prohibit the residency of data outside of country or regional jurisdiction. Depending on where peers and orderers are located geographically, certain privacy protection mechanisms offered by Fabric will act as a constraint on the solution design.
 
-GDPR aims to give EU citizens and residents control of their Personal Data (PD) by:
-  - Providing easier access to their data
-  - Ensuring data portability between service providers
-  - Right to erasure (“right to be forgotten”)
-  - Right to know when their personal data (PD) has been hacked
-  
-The “right to erasure” has deep impacts on the definition of blockchain solutions because blockchains are an “append only” system, so it is not possible to erase data stored in it and data immutability is a key and desired characteristic of such solutions
-  
-PD means “any information relating to an identified or identifiable natural person who can be identified, directly or indirectly, by reference to an identifier (e.g. name, identification number, location data, online identifier, one or more factors specific to the physical, physiological, genetic, mental, economic, cultural or social identity of that natural person)”
+For example, the EU GDPR’s Data Residency requirements stipulate that organizations can neither store personal data of EU data subjects in, nor transfer it through, countries that do not enforce equivalent data protections. 
 
-When storing PD within a Blockchain-based solution that needs to be compliant with GDPR, an architect must  guarantee data security and privacy in accordance with GDPR regulations. 
+When designing a blockchain-based solution that needs to be compliant with data residency requirements, an architect must guarantee data residency in accordance with prevailing regulations. 
 
 For this discussion, an architect needs to understand the block structure of a Hyperledger Fabric block
 
