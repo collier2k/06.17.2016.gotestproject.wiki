@@ -1,53 +1,50 @@
-# Design for Data Residency
+# Determination of architectural integration from enterprise applications to blockchain network.
 
-***
-|  **Subject Area:**      |
-|-------------------------|
-|    Data Storage         |
+|  **Subject Area:**                 |
+|------------------------------------|
+| Enterprise Application Integration |
 
-***
-### Issue or Problem Statement 
+### Issue or problem statement  
+  
+* Applications/systems/users need a way to interact with the Hyperledger Fabric based Blockchain network. This would be for purpose of: committing transactions to the ledger, querying transactions from the ledger, receive notification of events that occur within the ledger.  
+* Currently within Fabric 1.1 GA, Node SDK and Java SDK are the two available options for integration with the Hyperledger Fabric Blockchain network.  
+* The request could come from systems/applications that uses message queues (e.g WebSphere MQ), Standard based application servers (e.g WebSphere), Orchestration middleware (e.g IBM BPM), Integration tools (e.g IBM App connect enterprise). 
+* The request payload could be in JSON, XML, SAP IDOC, COBOL copybook, SWIFT, HL7 v2 or any application specific format.  
+* The invocation pattern from enterprise applications could be synchronous request/response or asynchronous request/response.  
 
-This architectural decision captures the issues and alternatives that must be considered to be compliant with data residency regulations as they may apply, when a blockchain solution built using Hyperledger Fabric v1.1+ as the blockchain platform.   
-
-Data residency regulations vary by country and can affect the design of a blockchain solution.  In blockchain solutions where peers operate in more than one country, certain data protection regulations might prohibit the residency of data outside of country or regional jurisdiction. Depending on where peers and orderers are located geographically, certain privacy protection mechanisms offered by Fabric will act as a constraint on the solution design.
-
-For example, the EU GDPR’s Data Residency requirements stipulate that organizations can neither store personal data of EU data subjects in, nor transfer it through, countries that do not enforce equivalent data protections. 
-
-When designing a blockchain-based solution that needs to be compliant with data residency requirements, an architect must guarantee data residency in accordance with prevailing regulations. 
-
-For this discussion, an architect needs to understand the data privacy mechanisms offered by Hyperledger Fabric 1.1.+ outlined by [_Weed et al_](https://www.ibm.com/developerworks/cloud/library/cl-blockchain-private-confidential-transactions-hyperledger-fabric-zero-knowledge-proof/index.html). The primary mechanisms relevant to this discussion include Channels and Private data collections. 
-
-***
 ### Assumptions
-* The business network includes companies that do business in countries that have data residency regulations.  
+N/A
 
-
-***
 ### Motivation
-* Data residency regulations such as GDPR data protection regulations that can have a material impact on blockchain solution design
-    
-***
+N/A     
 
 ### Alternatives
   
-#### 1. Design blockchain solution using channels to achieve data residency compliance through channel based segregation  
+#### 1. Use Fabric Node SDK/ Java SDK  
+   Develop integration using Hyperledger Fabric or Fabric Composer APIs. Client applications exchange data with Hyperledger Fabric by invoking the REST APIs running in NodeJS or Java application servers.  
+     
+   * Advantages: Easy to develop where the integration requirements are not complex. Ideal for synchronous request/response JSON Hyperledger Fabric Blockchain invocations.   
+   * Trade offs: 
+       * Addressing different payload transformations e.g HL7 v3 XML to Hyperledger Fabric JSON format will require transformation logic in the SDK layer. For one or two types of messages e.g (ORD HL7 v2 or SWIFT MT 101) this might be ok but this will soon get complex if more types are required to be handled. 
+       * The choice of using Node or Java Fabric SDK may be limited to the middleware forwarding fabric invocations. e.g IBM MQ does not provide for Node JS MQ client APIs.
+       * Transformation logic is generally CPU intensive and this will affect performance if Fabric Node SDK is used  
 
-Channels offer a segregation mechanism that are configured with access policies that govern access to the channel’s resources (chaincodes, transactions, and ledger state), thus preserving the privacy and confidentiality of information exclusively within the nodes that are in the channel.  From a data residency perspective, channels are useful in cases where a subgroup of the blockchain network’s participants are resident within the same data residency jurisdiction.  While channel based solution meets data residency by having all peers within a channel reside in the same jurisdiction, its important to understand the role of the orderer in this kind of a design. Orderers provide the ordering of transactions across channels and can provide services to more than one channel. All transaction ordering is done via the orderers. Therefore, this solution only works if the orderer can be designed to reside in the same jurisdiction as the peers.   
+#### 2. Use Fabric Node/ Java SDK + Integration Middleware  
+   Develop integration using Hyperledger Fabric SDK along with standards based integration middleware (e.g. IBM App connect enterprise formerly IBM Integration Broker). Client applications invoke blockchain transactions by using integration middleware and integration middleware use supported Fabric SDKs to invoke Hyperledger Fabric.  
+   <img src="../images/eai.png" align="middle"/>
+     
+   * Advantages: This approach can address complex payload transformations and invocation patterns by leveraging the integration middleware capabilities  
+   * Trade offs: 
+       * Requirement of additional software in the architecture
+       * Skill requirements required for delivery increases
+	   * DevOps will not be straight forward and will require co-ordination from various teams apart from different Git repositories
+	   * With IBM Blockchain and a on-premise middleware solution there could be connectivity issues (testing might be required to rule out any connectivity issues) 
 
-   * Advantages: Simpler to implement and provides an elegant solution to data residency requirements.
-
-   * Trade offs: Only works as long as the orderer can be designed to co-locate in the same jurisdiction as the peers. 
-
-#### 2. Utilize private data collections to enforce data residency  
-A private data collection defines a subset of organizations, on a channel, that can keep transaction data private from other organizations in that same channel.  Only peers within organizations that are members of the private data collection will hold the data associated with that collection.  The private transaction data is kept separate from the ledger and world state. Therefore, private data is not stored in the ledger or world state; instead it is stored on a separate database for that specific collection.  From a data residency perspective, its key to note that private data is not disseminated through the ordering service but through point to point gossip protocol between peers.  When designing a blockchain solution subject to data residency, it is therefore important to ask if there are data residency restrictions on data that will flow through the orderer, compared to the location of the orderer.  Any data subject to such regulations must be implemented using private data collections, so that exchange takes place via Gossip.  
-
-   * Advantages: Provides the only compliant solution when there are data residency constraints that prevent flow of data through an orderer based on its location. 
-
-   * Trade offs: More complicated to implement and requires more effort on part of the solution developer to implement. 
-
-
-***
+There are multiple options or patterns available when using the integration middleware to connect enterprise applications with the blockchain. The points below can help guide an architect in selecting one (or more) patterns for each organizational participant.
+* Option 1: The integration middleware is run performs dedicated integration for one organizational participant, while running on-premise/cloud. In situations where private data is exchanged and the business needs indicate such a need, this option may be more suitable. It comes with higher cost to join and operate for the participant. 
+* Option 2: The integration middleware is run on shared infrastructure in a cloud environment, where integration infrastructure is shared amongst multiple participants.This can be implemented at a lower cost than Option 1 because the same integration core is re-used. This is suitable for environments where data models are fairly well standardized and 
+* Option 3:  
+   
 
 ### Justification
 N/A  
@@ -62,3 +59,4 @@ N/A
 | Related decisions    |
 |----------------------|
 |  *** To be filled in once we have numbering of architecture decisions  |
+
