@@ -42,19 +42,17 @@ Applications access/invoke chaincode through an integration tier that exposes RE
 
 * Option 1. If there is a business need to associate blockchain transactions with the actual user that was authenticated at the application level, you can generate a blockchain identity (private key and public certificate) for each user. For instance, if the solution has 10k users, then you would generate 10k blockchain identities as a way to correlate each one of the individual users to blockchain identities.  Note that this can result in significant management complexity if high volume of certificates (and keys) need to be issued and managed.  An offering/service that could help with the implementation of this approach is Blockchain Solution Manager (which is coupled with the [Blockchain Document Store](https://console.bluemix.net/docs/services/blockchain-document-store/service-overview.html#service-overview)).  Care must be taken to ensure that user certificates do not contain any identifiable information, since the public key certificate used for signing transactions will be included on the ledger and can lead to inadvertent disclosure of the user's identity.
 
-Hyperledger Fabric includes a default implementation of a CA (called fabric-ca) which can be used to provide credentials for an MSP. (If Fabric CA is used, Fabric CA currently does not support SSO or identity federation.) 
-Every endorsement peer, ordering node and client application on a Fabric network is permissioned using credentials from their membership services provider. These credentials include a private key (for signing transactions) and a x.509 certificate for identity (eCert), and these are stored locally within a key/trust store (also known as the local MSP). This local key/trust store includes several folders for storing additional cryptographic material, such as trusted root-ca certificates, trusted administrator certificates and more.
+* Option 2. Multiple organizational identities could be mapped to a coarser grained Blockchain identity  (e.g. E-cert issued to a solution component/process/line of business etc.). This approach is simple, however it does not support non repudiation in cases transactions needs to be attributable to specific users (although you can achieve this indirectly by capturing user information as part of transaction payload - a common way to do this is to use an _updated_by_ field in the transaction payload). 
 
-
-2. Multiple organizational identities could be mapped to a coarser grained Blockchain identity  (e.g. Ecert issued to a system/process/line of business etc.). This approach is simple, however does not support non repudiation in cases transactions needs to be attributable to specific users (although user information could still be capture as part of transaction payload). 
-
-### Alternative 3  
+### Blockchain Solution Roles
   
-The integration tier needs to map Blockchain identities to appropriate Blockchain solution roles for authorization.  User role information can be passed to chaincode to make fine grained authorization decisions. Currently the only way to do this is via transient field or as part of operation signature both of which are not preferred approaches.  Transaction certificates (Tcerts - One-time use certificates per transaction) support in future will enable attribute based ACL. 
+The integration tier also needs to map Blockchain identities to appropriate Blockchain solution roles for authorization to execute blockchain transactions.  Blockchain user role information can be passed to chaincode to make fine grained authorization decisions, currently in the following ways:
+* By passing role information via a transient field in the transaction payload (not a preferred approach)
+* As part of operation signature (not a preferred approach)
+* By leveraging Hyperledger Fabric Attribute-Based Access Control. This means that access control decisions regarding which user can execute which transactions, are based upon the user’s identity attributes. For example, a “changeMedicalRecord” operation exposed by a smart contract is only available to the record owner. (Attribute based Access Control is available in v1.1+).
 
-### Alternative 4  
-  
-Onboarding and management of organizational identities, Blockchain identities, relevant keys & certificates,  and performing authentication and authorization of transactions based on such identities and roles (organizational and Blockchain solution specific roles) can be quite challenging within a large business network. IBM’s Membership Management & Onboarding offers a solution.
+In some solutions, business requirements may indicate that the transaction executor's identity to be unlinkable, meaning that they would be able to exchange assets and record transactions in the shared ledger without revealing the fact that they are transacting, with whom they transact, or the amount of the assets they are exchanging in their transactions. Unlinkable identity will be added to Hyperledger Fabric in the near future.
+
   
 ***
 ### Justification
